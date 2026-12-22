@@ -6,7 +6,7 @@ export type AppName = typeof APP_NAME;
 
 export type ModelMode = "auto" | "chat" | "image" | "vision";
 
-export type AiProvider = "google" | "huggingface";
+export type AiProvider = "google" | "huggingface" | "pollinations" | "cloudflare";
 
 export type Attachment = {
   id: string;

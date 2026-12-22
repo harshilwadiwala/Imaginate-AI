@@ -66,7 +66,7 @@ function ChatPanel({ threadId, initialMessages, imageMessages, settings, onAiMes
     setGeneratingImage(true);
     onImageMessage({ id: createId(), role: "user", mode: "image", parts: [{ type: "text", text }], status: "complete", createdAt: nowIso() });
     try {
-      const response = await fetch("/api/image", { method: "POST", headers: { "Content-Type": "application/json", "x-ai-provider": "huggingface" }, body: JSON.stringify({ prompt: text, provider: "huggingface", model: "black-forest-labs/FLUX.1-schnell", size: "1024x1024", quality: "auto" }) });
+      const response = await fetch("/api/image", { method: "POST", headers: { "Content-Type": "application/json", "x-ai-provider": "cloudflare" }, body: JSON.stringify({ prompt: text, provider: "cloudflare", model: "@cf/black-forest-labs/flux-1-schnell", size: "1024x1024", quality: "auto" }) });
       const body = await response.json() as ApiResponse<GeneratedImagePayload>;
       if (!response.ok || !body.ok) throw new Error(body.ok ? "Image generation failed." : body.error.message);
       onImageMessage({ id: createId(), role: "assistant", mode: "image", parts: [{ type: "image", dataUrl: body.data.image.dataUrl, prompt: text, mediaType: body.data.image.mediaType, model: body.data.image.model, provider: body.data.image.provider }], status: "complete", createdAt: nowIso() });

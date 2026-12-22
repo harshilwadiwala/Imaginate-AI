@@ -27,8 +27,8 @@ export const chatRequestSchema = z.object({
 
 export const imageRequestSchema = z.object({
   prompt: z.string().trim().min(1).max(4000),
-  provider: z.enum(["google", "huggingface"]).default("huggingface"),
-  model: z.string().min(1).default("black-forest-labs/FLUX.1-schnell"),
+  provider: z.enum(["google", "huggingface", "pollinations", "cloudflare"]).default("cloudflare"),
+  model: z.string().min(1).default("@cf/black-forest-labs/flux-1-schnell"),
   size: z.enum(["1024x1024", "1024x1536", "1536x1024"]).default("1024x1024"),
   quality: z.enum(["standard", "hd", "low", "medium", "high", "auto"]).default("auto"),
 });
