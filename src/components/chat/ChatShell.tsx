@@ -19,6 +19,10 @@ export function ChatShell() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const store = useChatStore();
   const settings = useSettingsStore((state) => state.settings);
+  const theme = settings.theme ?? "dark";
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
   const thread = store.threads.find((item) => item.id === store.activeThreadId) ?? store.threads[0];
   if (!thread) return null;
   return <>

@@ -14,10 +14,11 @@ export const defaultSettings: UserSettings = {
   provider: "google",
   mode: "auto",
   keyMode: "server",
+  theme: "dark",
   googleApiKey: "",
   textModel: "gemini-2.5-flash",
   visionModel: "gemini-2.5-flash",
-  imageModel: "gemini-2.5-flash-image",
+  imageModel: "@cf/black-forest-labs/flux-1-schnell",
 };
 
 export const useSettingsStore = create<SettingsState>()(
